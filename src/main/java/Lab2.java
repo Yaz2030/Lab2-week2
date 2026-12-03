@@ -145,7 +145,7 @@ public class Lab2 {
              switch (choice){
                  case 1:
                      //method accept element
-                     numbers = acceptElements(sizeArray);
+                     numbers = acceptElements(sizeArray, sc);
                      break;
                  case 2:
                      System.out.print("The display of array: ");
@@ -298,21 +298,23 @@ public class Lab2 {
 
     }
 
-        public static ArrayList<Integer> reverse (ArrayList < Integer > numbers) {
-            ArrayList<Integer> copyArr = new ArrayList<>(numbers);
-            int sizeArr = numbers.size();
+    public static ArrayList<Integer> reverse (ArrayList < Integer > numbers) {
+        int temp;
+        int arrSize = numbers.size(); // 5
 
-            for (int i = 0; i < sizeArr; i++) {
-                numbers.add(0, copyArr.get(i));
-            }
-            for (int j = numbers.size() - 1; j >= sizeArr; j--) {
-                numbers.remove(j);
-            }
-            return numbers;
+        for (int i = 0; i <= numbers.size() / 2; i++) {
+            // {5,4,3,2,1}
+            arrSize--; // 4
+            temp = numbers.get(arrSize); // temp= 1
+            numbers.set(arrSize, numbers.get(i));
+            numbers.set(i, temp);
+
         }
+        return numbers;
+    }
 
-        public static int[] acceptElements(int size){
-        Scanner sc = new Scanner(System.in);
+        public static int[] acceptElements(int size, Scanner sc){
+
         int[] array = new int[size];
         int num;
         for (int i = 0; i < array.length; i++){
